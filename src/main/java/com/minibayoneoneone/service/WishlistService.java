@@ -1,0 +1,47 @@
+package com.minibayoneoneone.service;
+
+import java.util.List;
+import java.util.Date;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.http.ResponseEntity;
+
+import com.minibayoneoneone.domain.Wishlist;
+import com.minibayoneoneone.dto.WishlistDTO;
+import com.minibayoneoneone.dto.WishlistSearchDTO;
+import com.minibayoneoneone.dto.WishlistPageDTO;
+import com.minibayoneoneone.dto.WishlistConvertCriteriaDTO;
+import com.minibayoneoneone.service.GenericService;
+import com.minibayoneoneone.dto.common.RequestDTO;
+import com.minibayoneoneone.dto.common.ResultDTO;
+import java.util.List;
+import java.util.Optional;
+
+
+
+
+
+public interface WishlistService extends GenericService<Wishlist, Integer> {
+
+	List<Wishlist> findAll();
+
+	ResultDTO addWishlist(WishlistDTO wishlistDTO, RequestDTO requestDTO);
+
+	ResultDTO updateWishlist(WishlistDTO wishlistDTO, RequestDTO requestDTO);
+
+    Page<Wishlist> getAllWishlists(Pageable pageable);
+
+    Page<Wishlist> getAllWishlists(Specification<Wishlist> spec, Pageable pageable);
+
+	ResponseEntity<WishlistPageDTO> getWishlists(WishlistSearchDTO wishlistSearchDTO);
+	
+	List<WishlistDTO> convertWishlistsToWishlistDTOs(List<Wishlist> wishlists, WishlistConvertCriteriaDTO convertCriteria);
+
+	WishlistDTO getWishlistDTOById(Integer wishlistId);
+
+
+
+	
+}
